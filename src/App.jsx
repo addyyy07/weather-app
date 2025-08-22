@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import WeatherBackground from './components/weatherBackground'
 import { convertTemperature, getHumidityValue, getVisibilityValue, getWindDirection } from './components/Helper';
@@ -24,7 +25,7 @@ const App = () => {
     setSuggestion([]);
   }, [city, weather]);
 
-  //FETCHES 5 LOCATIONSSUGGESTIONS FROM API AND UPDATE
+  //FETCHES 5 LOCATIONS SUGGESTIONS FROM API AND UPDATE
   const fetchSuggestion = async (query) => {
     try{
       const res = await fetch(
@@ -83,7 +84,7 @@ const App = () => {
 
           {!weather ?(
             <form onSubmit={handleSearch} className='flex flex-col relative'>
-              <input value={city} onChange={(e) => setCity(e.target.value)} placeholder='Enter City Or Country ' 
+              <input value={city} onChange={(e) => setCity(e.target.value)} placeholder='Enter City Or Country' 
               className='mb-4 p-3 rounded border border-white bg-transparent text-white placeholder-white focus:outline-none
               focus:border-blue-300 transition duration-300'/>
               {suggestion.length > 0 && (
